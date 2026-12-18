@@ -15,8 +15,13 @@ own effective local adoptions; there is no silent synchronization.
 
 Maintain residual manual/legacy functionality; app owns Community interpretation.
 No new Reviewer roadmap, retirement, CLI removal, installed consumer, provider run
-or release authority is inferred. Existing shared-tool pin and legacy validators
-remain unchanged; the development guide discloses their commit-policy mismatch.
+or release authority is inferred. The documentation adoption originally preserved
+the shared-tool pin. Marco authorized the separate 2026-12-18 CI correction to app
+revision `23b9bff88448b03bb27fad05675da0305108f3a2`, already used by the database
+consumer. It accepts Conventional Commit subjects without the old issue prefix,
+retaining exact source verification and Git merge/revert checks. The human commit
+rule remains Conventional Commits; the shared validator does not parse its full grammar.
+See [development and verification](../contributing.md) for the existing tool boundary.
 
 Changed permission, checkpoint, retention or acceptance rules require a user decision
 and review of affected copies. This adoption implements the approved documentation

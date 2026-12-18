@@ -23,13 +23,17 @@ provide that checkout via `EGI_DEVTOOLS_SOURCE` if the default relative locator 
 absent. Tool files must match the pin before execution. A fresh clone need not have
 that external source or the build environment. Installation needs applicable scope.
 Exit 0 means passed, 1 failed, 2 blocked; receipts/logs under `.local/` are ignored.
-These commands describe configured checks; this documentation milestone ran none.
+These commands describe configured checks; the owning task evidence records actual
+runs and artifact identities.
 
 [CI guidance](development-ci.md) retains the required-check identity and the boundary
-between declarations and actual enforcement evidence. Shared commit/hook scripts
-retain their older pinned policy; current approved local pre-deploy commit messages
-follow Conventional Commits. This documentation change does not install hooks,
-update the tooling pin or claim the legacy validator accepts the new convention.
+between declarations and actual enforcement evidence. The explicitly approved
+2026-12-18 CI follow-up updates the canonical tool pin to accept the current
+Conventional Commit subjects without requiring an issue prefix. The shared validator
+checks nonempty subjects and Git merge/revert structure; it does not enforce the
+full Conventional Commits grammar. Contributors still follow the project's
+Conventional Commits rule. Exact source-file verification and historical SHA
+exceptions remain intact; no new exception or hook installation is introduced.
 If a protected installed hook conflicts with the approved grant, surface it rather
 than changing or bypassing the hook silently.
 
