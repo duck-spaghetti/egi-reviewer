@@ -1,6 +1,8 @@
+> Compatibility reference for older consumers. Current Community interpretation is app-owned; see [transition](transition.md). This page describes retained library behavior, not a new development roadmap.
+
 # Workbench protocol — CW1
 
-`review.workbench` owns the closed `workbench.request.v1` and
+This legacy library implements the closed `workbench.request.v1` and
 `workbench.result.v1` profiles for `classify_cards` and `group_labels`. CSV mapping
 is reserved for CW2. Existing text extraction and triage protocols are unchanged.
 The database owns eligibility, grants, current versions, original source binding,
@@ -87,21 +89,7 @@ actual complete serialized provider payload. No retry or additional repair call.
 
 ## Verification status
 
-Implementation follows the verified031/032 provider seam. B03 full-ticket acceptance,
-final Community gold/live acceptance (EGI-112/113), and whole-set review remain
-separate. Controlled fixtures establish protocol mechanics, never model quality.
-
-B05 candidate0.5.0b1:77 source and77 isolated installed-wheel tests passed
-(Python3.13.4, stdlib unittest); the existing60 tests remain unchanged. Two fixed-
-epoch builds produced SHA256
-`bf72fcb24eae34d179030b395b588a5f023958daac359d27e6f500e5854b77c6`.
-The actual synthetic SQL031 claim validated with the same canonical request digest.
-New50-record/100-basis validation measured1.684ms per call (best of3 batches of100);
-there is no baseline workbench API for comparison. The unchanged legacy suite was
-previously60 tests in0.013s; full candidate suite77 tests in0.027s, not a product
-latency benchmark. No shared environment was modified, no live model was called.
-The sibling development-checks tooling is not integrated in this branch; these are
-source, artifact and contract checks rather than a claimed Complete check profile.
+Dated fixture, wheel and acceptance evidence is preserved in the [release record](archive/workbench-checkpoint.md#verification-status). It establishes no current model quality or fresh pass.
 
 ## Contextual classification — B06
 

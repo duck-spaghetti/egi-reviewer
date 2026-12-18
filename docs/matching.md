@@ -1,3 +1,5 @@
+> Compatibility reference for older consumers. Current Community interpretation is app-owned; see [transition](transition.md). This page describes retained library behavior, not a new development roadmap.
+
 # Context-bound catalog matching
 
 Reviewer0.4.0 adds the EGI-118 matching seam, retaining v1 and context-free v2

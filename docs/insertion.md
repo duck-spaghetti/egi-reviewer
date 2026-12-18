@@ -1,6 +1,8 @@
+> Compatibility reference for older consumers. Current Community interpretation is app-owned; see [transition](transition.md). This page describes retained library behavior, not a new development roadmap.
+
 # Reusable text interpretation — egi-reviewer 0.2.0
 
-`review.insertion.interpret(request, adapter)` is the Community text proposal
+`review.insertion.interpret(request, adapter)` is the legacy text proposal
 entrypoint. It is independent of deterministic triage, importer normalization,
 HTTP, database/session access, jobs, billing and publication. It invokes at most
 one injected adapter. There is no repair, continuation, URL fetch or tool runner.
@@ -81,27 +83,7 @@ no fabricated confidence score or raw provider error is returned.
 
 ## Verification and artifact
 
-On 2026-11-26, 34 stdlib unittest tests passed: the existing 17 deterministic triage
-checks and 17 interpretation tests. Fixtures exercise multiple services, remote/
-physical separation, unknown/overnight hours, Unicode/BOM/CRLF, redactions, invented
-quotes/identities, source-instruction isolation, malformed/refused/incomplete
-responses, no automatic repairs and preserved adapter usage. Tests use controlled
-responses; no actual model, quality threshold, paid usage or latency is claimed.
-
-Build with the existing selected backend `setuptools==75.1.0`, no runtime dependencies:
-
-```sh
-SOURCE_DATE_EPOCH=315532800 .venv/bin/python -m pip wheel --no-index --no-deps --no-build-isolation --wheel-dir WHEEL_DIRECTORY .
-```
-
-The 1980 ZIP epoch makes the source-only wheel reproducible. Candidate artifact:
-`egi_reviewer-0.2.0-py3-none-any.whl`, SHA-256
-`bbbf8cc126c5fb07fa38a3beabd93cadefa7034949bdd2146173a7e8aaac7d72`.
-The workspace retains it under `.local/artifacts/community/`; the app must pin this
-version/hash, not import a mutable neighboring checkout. It was installed into the
-isolated Reviewer environment and imported with Python `-I` from outside the source
-tree; installed CLI help also worked. Final combined review and human corpus/model/
-provider acceptance remain pending. General Reviewer comparison EGI-61 is unchanged.
+Historical wheel hashes, build commands and test results are in the [release record](archive/insertion-checkpoint.md#verification-and-artifact). They are not current app pins or newly executed checks.
 
 ## Literal facts v2 — EGI-115 / package0.3.1
 
@@ -141,22 +123,11 @@ it does not prove the model chose the right organization/service association fro
 natural language. Human-annotated shared/ambiguous-service cases and real-provider
 quality evaluation remain EGI-112/113, with their existing gates and thresholds.
 
-All44 stdlib tests pass (the original34 plus10 v2 fixture journeys). No real model
-request, repair call, source acquisition, benchmark score or paid usage occurred.
-The source-only wheel was built twice using the command above, with identical SHA256:
+Version 2 rejects nonempty canonical organization/classification components,
+including role-only organization objects without IDs. Roles remain outside
+provider extraction authority; the existing v1 contract is unchanged.
 
-`egi_reviewer-0.3.1-py3-none-any.whl`
-`18b83ded49a89e916cda8ebafd1be80cf88cb642aa2e57011fa961d3e84dfdd2`.
-
-It is retained under the workspace `.local/artifacts/community/`. EGI-116 must pin
-and verify this artifact before enabling the v2 worker path; existing v1 app runs
-remain on their current compatible dependency until that consumer ticket.
-
-The0.3.1 patch also rejects nonempty canonical organization/classification components
-in v2 extraction (including role-only organization objects without IDs). This keeps
-roles out of provider authority while retaining the existing v1 contract. The new
-regression failed on0.3.0 and passes on0.3.1. The earlier0.3.0 wheel remains retained
-unchanged; consumers must use the0.3.1 hash above.
+The [release record](archive/insertion-checkpoint.md#literal-facts-v2--egi-115--package031) retains v2 regression results, wheel identities and old consumer gates.
 
 Reviewer0.4.0 additionally supports bounded local matching and an optional
 catalog_context on v2 requests, with per-candidate unconfirmed matches in that same
