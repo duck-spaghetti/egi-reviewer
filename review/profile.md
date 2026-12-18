@@ -2,7 +2,8 @@
 
 This profile tells a reviewer, human or agent, what to look for in a source's text for
 one service. It follows the canonical package contract
-([common-import](../../egi-importer/docs/contracts/common-import.md)) (on the importer's C2 branch until merged) and the weekly hours shape of
+(owner: `duck-spaghetti/egi-importer`, `docs/contracts/common-import.md`;
+selected local documentation revision `e7508bbd5632050a75aa4013487484cb81c5c2d7`) and the weekly hours shape of
 `importers/common/schedule.py`. A reviewer reads only what the source printed. It never
 fills a field from general knowledge, and it quotes the exact words it relied on.
 

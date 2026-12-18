@@ -1,3 +1,5 @@
+> Declared CI configuration and its original evidence boundary; current local guidance is [development](contributing.md). Configuration alone proves no remote enforcement.
+
 # Required package verification — EGI-139
 
 The PR-to-dev workflow invokes the existing owning Complete command and the
