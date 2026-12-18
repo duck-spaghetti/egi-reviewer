@@ -1,5 +1,7 @@
 # EGI Reviewer
 
+[Italiano](README.it.md) | **English**
+
 EGI Reviewer retains a read-only manual audit tool for importer packages and legacy
 interpretation contracts for older consumers. **Standalone Community interpretation
 is deprecated**: current Community development belongs to the app.
